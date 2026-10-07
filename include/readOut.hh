@@ -5,50 +5,42 @@
 #include "G4SystemOfUnits.hh"
 #include <array>
 #include <cmath>
-
+#include <vector>
+#include "Randomize.hh"
+#include "G4GenericMessenger.hh"
 class ReadOut
 {
 	public:
+
+		ReadOut();
+		~ReadOut();
+
 		constexpr static size_t XSIZE = 32;    // 32 пада по X
 		constexpr static size_t YSIZE = 20;    // 20 падов по Y
 		constexpr static G4double X_SIZE = 64*mm; // Размер детектора по X
 		constexpr static G4double Y_SIZE = 20*mm;  // Размер детектора по Y
+		
+		int x_pads, y_pads;
+		double pad_x, pad_y;
 
-		std::array<std::array<int, XSIZE>, YSIZE> charge;
-		ReadOut(void)
-		{
-			// Инициализация нулями
-			for(auto& row : charge)
-				row.fill(0);
-		}
+		double D,K;
 
-		int& operator() (float x, float y) 
-		{
-			// Преобразование координат в индексы падов
-			int j = static_cast<int>(floor(x * (XSIZE/X_SIZE)) + 0.5 * XSIZE); 
-			int i = static_cast<int>(floor(y * (YSIZE/Y_SIZE)) + YSIZE * 0.5);
+		std::array<std::array<double, XSIZE>, YSIZE> charge;
+		
+		double diffusion(double z);
 
-			// Проверка границ
-			if(j < 0) j = 0;
-			if(j >= XSIZE) j = XSIZE - 1;
-			if(i < 0) i = 0;
-			if(i >= YSIZE) i = YSIZE - 1;
+		std::vector<double> pad_xlims(int i);
 
-			return charge[i][j];
-		}
+		std::vector<double> pad_ylims(int j);
 
-		void AddCharge(float x, float y, int q)
-		{
-			// Проверка выхода за пределы детектора
-			if(std::abs(x) > 0.5*X_SIZE || std::abs(y) > 0.5*Y_SIZE) return;
-			(*this)(x, y) += q;
-		}
+		double prob(int i, int j, double x0, double y0, double r);
+	
+		void AddCharge(double x, double y, double z, double q);
 
-		void Clear()
-		{
-			for(auto& row : charge)
-				row.fill(0);
-		}
+		void Clear();
+
+	private:
+		G4GenericMessenger *gemMess;
 
 };
 

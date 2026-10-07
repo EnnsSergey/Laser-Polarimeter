@@ -15,46 +15,6 @@ inline double branchless_atan2(double y, double x) {
     if (y < 0) r = -r;
     return r;
 }
-/*
-std::tuple<double, double> Compton::Neumann(double P, double Q, double beta, bool pol) // метод Неймана
-{
-	unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();
-	std::mt19937 gen(seed);
-
-	double theta_x;
-	double theta_y;
-	while(true){
-		std::uniform_real_distribution<> distrib_angle(-4/gamma,4/gamma); // равномерное распределение в пределах нескольких характерных углов 
-		theta_x=distrib_angle(gen);
-		theta_y=distrib_angle(gen);
-		std::uniform_real_distribution<> distrib_sigma(0.0, 2+kappa*kappa+(3*sqrt(3)*kappa/8)); // равномерное распр от нуля до макс
-		double sigm = distrib_sigma(gen);
-
-
-		double V = sqrt(1.0-Q);
-		double* pV = &V;
-		double* pQ = &Q;
-		if (pol){
-			*pV = V;
-			*pQ = Q;
-		}
-		else {
-			*pV = -V;
-			*pQ = -Q;
-
-		}
-
-		double theta = sqrt(theta_x*theta_x+theta_y*theta_y); 
-		double phi = std::atan2(theta_y,theta_x);
-		double eta = gamma*theta;
-
-		double eta2 = pow(eta, 2.0);
-		double t = 1.0+eta2+kappa;
-		double A = 1/pow(t, 2.0);
-		double sigma = A*(2.0 + (pow(kappa,2.0))/(t*(1.0+eta2))-(4.0*eta2/pow((1+eta2),2.0))*(1.0-Q*cos(2.0*(phi-beta)))+2*P*V*eta*sin(phi)*kappa/((1.0+eta2)*t));//сечение рассеяния
-		if (sigma > sigm) break;} // если точка лежит под графиком распределения, то углы соотв распределению
-	return {theta_x, theta_y};
-	}*/
 
 Compton::Compton(unsigned seed, double E)
 	: Energy(E)

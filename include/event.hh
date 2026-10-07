@@ -6,7 +6,7 @@
 #include "run.hh"
 #include "G4EventManager.hh"
 #include "G4RunManager.hh"
-
+#include "event_struct.hh"
 class RunAction;
 
 class EventAction : public G4UserEventAction
@@ -17,6 +17,9 @@ class EventAction : public G4UserEventAction
 
 		virtual void BeginOfEventAction(const G4Event*);
 		virtual void EndOfEventAction(const G4Event*);
+		
+		Event evnt;
+		
 
 		ReadOut readOut;  
 

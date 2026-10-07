@@ -7,20 +7,23 @@
 #include "G4ParticleTable.hh"
 #include "compton.hh"
 #include "G4EventManager.hh"
-#include "params.hh"
-
+#include "G4GenericMessenger.hh"
 
 class PrimaryGenerator : public G4VUserPrimaryGeneratorAction
 {
 	public:
-		PrimaryGenerator(const Params& param, int thr_num);
+		PrimaryGenerator(int thr_num);
 		~PrimaryGenerator();
 		virtual void GeneratePrimaries(G4Event*);
 		Compton compt;
 
 	private:
+		G4GenericMessenger *messenger;
+
+		G4double P, Q, beta;
+		G4double d_theta_x, d_theta_y, sigma_x, sigma_y;
+
 		G4ParticleGun* fParticleGun; 
-		Params fParams;
 };
 
 

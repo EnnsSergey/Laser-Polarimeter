@@ -1,4 +1,42 @@
-/run/beamOn 200000
+/geom/flange_diam 40
+/geom/flange_thick 1.5
+/geom/flange_dist 8835
 
+/geom/mirror_diam 100
+/geom/mirror_thick_Cu 4
+/geom/mirror_thick_Fe1 1
+/geom/mirror_thick_Fe2 1
+/geom/mirror_thick_water 17
+/geom/mirror_angle 0.7853981634
 
+/geom/flange_mirror_dist 230
+
+/geom/conv_dist 29900
+/geom/conv_sizeX 161.4
+/geom/conv_sizeY 50.35
+/geom/conv_sizeZ 12
+
+/geom/det_sizeX 64
+/geom/det_sizeY 20
+
+/geom/drift 3
+
+/geom/conv_det_dist 1
+/pol_params/el_pol 1
+/pol_params/lin_pol 1
+/pol_params/pol_angle 0
+/pol_params/disp_x 0 #0.000266
+/pol_params/disp_y 0 #0.000113
+/pol_params/x 0
+/pol_params/y 0
+
+/run/initialize
+
+/det/transfer 1.5
+/det/induction 2
+
+/gem/diffusion 0 #.0948683
+/gem/multiply 35000
+
+/run/beamOn 40000
 

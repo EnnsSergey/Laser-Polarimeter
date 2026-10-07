@@ -7,7 +7,6 @@
 #include "construction.hh"
 #include "physics.hh"
 #include "action.hh"
-#include "params.hh"
 #include "run.hh"
 #include <random>
 #include <ctime>
@@ -17,38 +16,18 @@ std::mt19937 Gen;
 int main(int argc, char** argv)
 {
 
-	Params params;
-	
-
 	int thr_num = 0;
-
 	if (argc > 2)
 	{
 		thr_num = std::atoi(argv[2]);
-	}
-	for (int i = 3; i < argc; ++i) 
-	{
-		if (std::string(argv[i]) == "--P" && i+1 < argc)
-			params.P = std::atof(argv[++i]);
-		else if (std::string(argv[i]) == "--Q" && i+1 < argc)
-			params.Q = std::atof(argv[++i]);
-		else if (std::string(argv[i]) == "--beta" && i+1 < argc)
-			params.beta = std::atof(argv[++i]); 
-		else if (std::string(argv[i]) == "--sx" && i+1 < argc)
-			params.d_theta_x = pow(10,-6) * std::atof(argv[++i]);
-		else if (std::string(argv[i]) == "--sy" && i+1 < argc)
-			params.d_theta_y = pow(10,-6) * std::atof(argv[++i]);
-		else if (std::string(argv[i]) == "--d" && i+1 < argc)
-			params.conv_thick = G4UIcommand::ConvertToDouble(argv[++i]) * mm;
 	}
 
 	G4RunManager* runManager = new G4RunManager; 
 
 	Gen.seed(thr_num + std::time(0));
-	runManager -> SetUserInitialization(new DetectorConstruction(params));
+	runManager -> SetUserInitialization(new DetectorConstruction());
 	runManager -> SetUserInitialization(new PhysicsList());
-	runManager -> SetUserInitialization(new ActionInitialization(params, thr_num));
-	runManager -> Initialize();    
+	runManager -> SetUserInitialization(new ActionInitialization(thr_num));
 	
 
 	G4UIExecutive* ui = nullptr;
@@ -77,7 +56,6 @@ int main(int argc, char** argv)
 		UImanager->ApplyCommand(comm+macFile);
 
 	}
-
 
 	return 0;
 

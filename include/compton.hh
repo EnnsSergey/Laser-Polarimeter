@@ -20,26 +20,26 @@ class Compton
 		static double beta;
 		static int n;
 		static constexpr double pi = M_PI;
-		
+
 		static constexpr double me = 0.5109989461;
 		static constexpr double o = 2.3526413364e-6; //MeV
 		double Energy;
 		double gamma;
 		double kappa;
-		
+
 		std::mt19937 gen;
 
 
-    Compton(unsigned seed, double E=4730.0);
+		Compton(unsigned seed, double E=4730.0);
 
 
-    std::tuple<double, double> Neumann(double P, double Q, double beta, bool pol);
+		std::tuple<double, double> Neumann(double P, double Q, double beta, bool pol);
 
-    double get_kappa(void) const {return kappa;}
+		double get_kappa(void) const {return kappa;}
 
-    double get_gamma(void) const {return gamma;}
+		double get_gamma(void) const {return gamma;}
 
-    double get_energy(void) const {return Energy;}
+		double get_energy(void) const {return Energy;}
 
 };
 

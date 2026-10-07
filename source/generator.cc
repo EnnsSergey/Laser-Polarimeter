@@ -2,8 +2,17 @@
 #include "G4SystemOfUnits.hh"
 #include <cmath>
 #include "Randomize.hh"
-PrimaryGenerator::PrimaryGenerator(const Params& params, int thr_num) : fParams(params), compt(1000+thr_num, 4730.0)
+PrimaryGenerator::PrimaryGenerator(int thr_num) : compt(1000+thr_num + 20, 4730.0)
 {
+
+	messenger = new G4GenericMessenger(this, "/pol_params/", "parameters");
+	messenger -> DeclareProperty("el_pol", P, "electron beam polarization");
+	messenger -> DeclareProperty("lin_pol", Q, "linear laser polarization");
+	messenger -> DeclareProperty("pol_angle", beta, "angle of laser polarization");
+	messenger -> DeclareProperty("disp_x", d_theta_x, "electron X angle dispersion");
+	messenger -> DeclareProperty("disp_y", d_theta_y, "electron Y angle dispersion");
+	messenger -> DeclareProperty("x", sigma_x, "electron X coordinate dispersion");
+	messenger -> DeclareProperty("y", sigma_y, "electron Y coordinate dispersion");
 
 	fParticleGun = new G4ParticleGun(1);
 
@@ -11,13 +20,11 @@ PrimaryGenerator::PrimaryGenerator(const Params& params, int thr_num) : fParams(
 	G4String particleName = "gamma";
 	G4ParticleDefinition* particle = particleTable->FindParticle(particleName);
 
-	G4ThreeVector pos(G4RandGauss::shoot(0, fParams.sigma_x), G4RandGauss::shoot(0, fParams.sigma_y), 0);	
+	G4ThreeVector pos(G4RandGauss::shoot(0, sigma_x), G4RandGauss::shoot(0, sigma_y), 0);	
 	fParticleGun->SetParticlePosition(pos);
 
-	//fParticleGun->SetParticleMomentum(800*MeV);
 	fParticleGun->SetParticleDefinition(particle);
-
-
+	
 }
 
 PrimaryGenerator::~PrimaryGenerator()
@@ -28,17 +35,15 @@ PrimaryGenerator::~PrimaryGenerator()
 void PrimaryGenerator::GeneratePrimaries(G4Event* event)
 {	
 	
-	std::cout<<"P "<<fParams.P<<" "<<"Q "<<fParams.Q<<" "<<"beta "<<fParams.beta<<std::endl;
-
 	G4int nEvent = event -> GetEventID();
 	bool pol =(nEvent % 2 == 0);
 	std::cout<<"POL "<< pol<<std::endl;
-	std::tuple<double, double>  angles = compt.Neumann(fParams.P, fParams.Q, fParams.beta, pol);
+	std::tuple<double, double>  angles = compt.Neumann(P, Q, beta, pol);
 	double theta_x = std::get<0>(angles);
 	double theta_y = std::get<1>(angles);
 
-	double disp_x = G4RandGauss::shoot(0, fParams.d_theta_x);
-	double disp_y = G4RandGauss::shoot(0, fParams.d_theta_y);
+	double disp_x = G4RandGauss::shoot(0, d_theta_x);
+	double disp_y = G4RandGauss::shoot(0, d_theta_y);
 
 	double theta_e = sqrt(disp_x*disp_x + disp_y*disp_y);        // угол электрона
 
@@ -57,7 +62,6 @@ void PrimaryGenerator::GeneratePrimaries(G4Event* event)
 	G4ThreeVector mom(theta_x + disp_x, theta_y + disp_y, 1); 
 	
 	fParticleGun->SetParticleMomentumDirection(mom);
-	//fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0,0,1));
 
 	fParticleGun->GeneratePrimaryVertex(event);
 }
