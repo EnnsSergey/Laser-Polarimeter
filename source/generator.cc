@@ -36,11 +36,11 @@ void PrimaryGenerator::GeneratePrimaries(G4Event* event)
 {	
 	
 	G4int nEvent = event -> GetEventID();
-	bool pol =(nEvent % 2 == 0);
-	std::cout<<"POL "<< pol<<std::endl;
+	bool pol = (nEvent % 2 == 0);
+//	std::cout<<"POL "<< pol<<std::endl;
 	std::tuple<double, double>  angles = compt.Neumann(P, Q, beta, pol);
-	double theta_x = std::get<0>(angles);
-	double theta_y = std::get<1>(angles);
+	double theta_x = 0; //std::get<0>(angles);
+	double theta_y = 0; //std::get<1>(angles);
 
 	double disp_x = G4RandGauss::shoot(0, d_theta_x);
 	double disp_y = G4RandGauss::shoot(0, d_theta_y);
@@ -57,11 +57,21 @@ void PrimaryGenerator::GeneratePrimaries(G4Event* event)
 	double bracket3 = 2 - ((theta_x + disp_x)*(theta_x+disp_x) + (theta_y + disp_y)*(theta_y + disp_y))/2;
 	double PhotonEnergy = (compt.o) * (1 + beta * bracket1) / (1 - beta * bracket2 + compt.o * bracket3/compt.get_energy());
 
-	fParticleGun -> SetParticleMomentum(PhotonEnergy * MeV);
+	fParticleGun -> SetParticleEnergy(PhotonEnergy * MeV);
 
 	G4ThreeVector mom(theta_x + disp_x, theta_y + disp_y, 1); 
-	
+	//G4ThreeVector mom(0,0,1);
 	fParticleGun->SetParticleMomentumDirection(mom);
-
+		
 	fParticleGun->GeneratePrimaryVertex(event);
+	
+	auto eventManager = G4EventManager::GetEventManager();
+	auto eventAction = static_cast<EventAction*>(eventManager->GetUserEventAction());
+
+	if (eventAction) {
+		eventAction->photon_energy = PhotonEnergy;
+		eventAction->eta_x = compt.gamma * theta_x;
+		eventAction->eta_y = compt.gamma * theta_y;
+	}
+
 }

@@ -24,12 +24,24 @@ class DetectorConstruction : public G4VUserDetectorConstruction
 	private:
 
 		G4NistManager* nist;
+	
 		G4Element *elC, *elO;
+
+		G4Material *Fe, *Ni, *Co;
+
+		G4Element *elSi;
+
 		G4Material *convMat, *worldMat, *flMat, *CO2, *Ar, *detMat, *vacuum;
+		
+		G4Material* kovar;
+		
+		G4Material* SiC;
+
 		G4Material* mirrMat[4];
 
 		G4Box *solidConv, *solidWorld, *solidDet, *solidVacuum;
 		G4Tubs* solidFlange;
+	
 		G4Tubs* solidMirr[4];
 
 		G4LogicalVolume *logicDet, *logicConv, *logicWorld, *logicFlange, *logicVacuum;
@@ -42,7 +54,9 @@ class DetectorConstruction : public G4VUserDetectorConstruction
 		G4double flange_diam, flange_thick, fl_dist;
 		G4double d_fl_dist;
 		G4double mirrorDiam, mirror_angle;
+	
 		G4double mirrorThick[4];
+	
 		G4double conv_dist, conv_sizeX, conv_sizeY, conv_sizeZ;
 		G4double det_sizeX, det_sizeY, det_sizeZ;
 		G4double conv_det_dist;

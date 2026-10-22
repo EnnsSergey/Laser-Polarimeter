@@ -24,10 +24,6 @@ Compton::Compton(unsigned seed, double E)
 {
 }
 
-
-
-
-
 // Метод Неймана с аналитическим сэмплированием радиальной части.
 // Огибающая: p(η) ∝ η/(1+η²+κ)², CDF(η²) = η²/(1+η²+κ)
 // Обратная CDF: η² = (1+κ)·v/(1-v)
@@ -75,10 +71,8 @@ std::tuple<double, double> Compton::Neumann(double P, double Q, double beta, boo
 			+ 0.5 * kappa*kappa / (t * q)
 			- 2.0 * eta_over_q * eta_over_q * (1.0 - Qeff * cos(2.0*(phi - beta)))
 			+ P * V * eta * kappa / (t * q) * sin(phi);
-
 		if (dist_u(gen) < bracket) {
 			double theta = eta / gamma;
-			//std::cout<<"ANGLE "<<theta<<std::endl;
 			return {theta*cos(phi),theta*sin(phi)}; 
 		}
 	}

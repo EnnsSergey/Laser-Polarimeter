@@ -6,7 +6,8 @@
 #include "run.hh"
 #include "G4EventManager.hh"
 #include "G4RunManager.hh"
-#include "event_struct.hh"
+#include "G4AnalysisManager.hh"
+
 class RunAction;
 
 class EventAction : public G4UserEventAction
@@ -18,9 +19,10 @@ class EventAction : public G4UserEventAction
 		virtual void BeginOfEventAction(const G4Event*);
 		virtual void EndOfEventAction(const G4Event*);
 		
-		Event evnt;
+		G4double photon_energy;
 		
-
+		G4double eta_x, eta_y;
+			
 		ReadOut readOut;  
 
 	private:

@@ -7,7 +7,7 @@ ReadOut::ReadOut()
 	pad_x = 2.0;  // Размер пада по X
 	pad_y = 1.0;  // Размер пада по Y
 
-	D = 300 * 0.001 / sqrt(10); // коэффициент диффузии
+	D = 300.0; // коэффициент диффузии
 	K = 35000; // коэффициент усиления
 
 
@@ -23,7 +23,7 @@ ReadOut::~ReadOut(){}
 
 double ReadOut::diffusion(double z) // радиус пятна на детекторе
 {
-	double r = D * sqrt(z); // z - расстояние от хита до пада
+	double r = (D * um) * sqrt(z/cm); // z - расстояние от хита до пада
 	return r;
 }
 std::vector<double> ReadOut::pad_xlims(int i) // определение границ пада по его номеру
@@ -51,8 +51,8 @@ double ReadOut::prob(int i, int j, double x0, double y0, double r) // вычис
 	double arg_y1 = (ylims[0] - y0) / (r * std::sqrt(2));
 	double arg_y2 = (ylims[1] - y0) / (r * std::sqrt(2));
 
-	double prob_x = 0.5 * (std::erf(arg_x2) - std::erf(arg_x1));
-	double prob_y = 0.5 * (std::erf(arg_y2) - std::erf(arg_y1));
+	double prob_x = 0.5 * std::abs(std::erf(arg_x2) - std::erf(arg_x1));
+	double prob_y = 0.5 * std::abs(std::erf(arg_y2) - std::erf(arg_y1));
 
 	double prob = prob_x * prob_y;
 
@@ -64,7 +64,7 @@ void ReadOut::AddCharge(double x, double y, double z, double q)
 
 	double r = diffusion(z);
 	double aq = K * q; // умноженный заряд
-	//std::cout << " r = " << r << std::endl;
+	//std::cout << " r = " << r/mm<< std::endl;
 	for (int i = 0; i < x_pads; i++)
 	{
 		for (int j = 0; j < y_pads; j++)

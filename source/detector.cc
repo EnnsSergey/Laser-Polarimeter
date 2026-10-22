@@ -28,7 +28,7 @@ G4bool SensitiveDetector::ProcessHits(G4Step *step, G4TouchableHistory* ROhist)
 	G4double halfZ = det->GetZHalfLength();
 	
 	G4double pad_dist = std::abs(localPos.z() - halfZ) + 2*transfer + induction;	
-
+//	std::cout << pad_dist / mm << " mm\n";
 	auto eventManager = G4EventManager::GetEventManager();
 	auto eventAction = static_cast<EventAction*>(eventManager->GetUserEventAction());
 
@@ -39,7 +39,8 @@ G4bool SensitiveDetector::ProcessHits(G4Step *step, G4TouchableHistory* ROhist)
 		double charge = energyDeposit / ionizationEnergy;
 
 		// Добавляем заряд в ReadOut
-		eventAction->readOut.AddCharge(particlePos.x(), particlePos.y(), pad_dist, charge);
+		if(charge>0){
+		eventAction->readOut.AddCharge(particlePos.x(), particlePos.y(), pad_dist, charge); }
 	}
 	return true;
 }

@@ -8,7 +8,8 @@
 #include "compton.hh"
 #include "G4EventManager.hh"
 #include "G4GenericMessenger.hh"
-
+#include "G4AnalysisManager.hh"
+#include "event.hh"
 class PrimaryGenerator : public G4VUserPrimaryGeneratorAction
 {
 	public:

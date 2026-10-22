@@ -10,6 +10,7 @@
 #include <iostream>
 #include "event.hh"
 #include <vector>
+#include "G4AnalysisManager.hh"
 
 class RunAction : public G4UserRunAction
 {
@@ -19,13 +20,23 @@ class RunAction : public G4UserRunAction
 
 		virtual void BeginOfRunAction(const G4Run*);
 		virtual void EndOfRunAction(const G4Run*);
-		std::array<std::array<G4int, ReadOut::XSIZE>, ReadOut::YSIZE> histogram_l;
-		std::array<std::array<G4int, ReadOut::XSIZE>, ReadOut::YSIZE> histogram_r;
+	//	std::array<std::array<G4int, ReadOut::XSIZE>, ReadOut::YSIZE> histogram_l;
+	//	std::array<std::array<G4int, ReadOut::XSIZE>, ReadOut::YSIZE> histogram_r;
 		
 		double totalCharge = 0;
 
-		int thr_num;	
+		int thr_num;
 
+		std::vector<G4int> hit_pos_x;
+		std::vector<G4int> hit_pos_y;
+		std::vector<G4double> hit_charge;
+		
+		void ClearHits()
+		{
+			hit_pos_x.clear();
+			hit_pos_y.clear();
+			hit_charge.clear();
+		}
 };
 
 #endif
