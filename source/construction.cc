@@ -41,6 +41,11 @@ DetectorConstruction::DetectorConstruction()
 	//расстояние между детектором и конвертером
 	conv_det_dist = 0*mm;
 	
+
+
+	distance = det_sizeZ + conv_sizeZ + conv_det_dist + conv_dist;
+	
+		
 	genMess = new G4GenericMessenger(this, "/geom/", "lsrp geometry");
 	genMess -> DeclareProperty("flange_diam", flange_diam, "flange diameter");
 	genMess -> DeclareProperty("flange_thick", flange_thick, "flange thickness");
@@ -77,22 +82,22 @@ DetectorConstruction::~DetectorConstruction()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-		
-		G4double mr_dist = fl_dist - d_fl_mirr; // расстояние до зеркала
+
+	G4double mr_dist = fl_dist - d_fl_mirr; // расстояние до зеркала
 
 
 
-		G4double det_dist = conv_dist+conv_sizeZ; 
+	G4double det_dist = conv_dist+conv_sizeZ; 
 
 
-		G4double Zsize = det_sizeZ + conv_sizeZ + conv_det_dist; 
-		rotation = new G4RotationMatrix();
-		rotation->rotateY(mirror_angle);
+	G4double Zsize = det_sizeZ + conv_sizeZ + conv_det_dist; 
+	rotation = new G4RotationMatrix();
+	rotation->rotateY(mirror_angle);
 
-		G4double worldSizeXY = 2 * mirrorDiam;
-		G4double worldSizeZ = 2 * det_dist;
-		//std::cout << "CONV " << conv_sizeZ << std::endl;
-		//вакуум
+	G4double worldSizeXY = 2 * mirrorDiam;
+	G4double worldSizeZ = 2 * det_dist;
+	//std::cout << "CONV " << conv_sizeZ << std::endl;
+	//вакуум
 
 	G4double vacuumSizeXY = worldSizeXY;
 	G4double vacuumSizeZ = fl_dist;
@@ -101,10 +106,10 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 	nist = G4NistManager::Instance();
 
 	vacuum = nist->FindOrBuildMaterial("G4_Galactic");
-	
+
 	convMat = nist->FindOrBuildMaterial("G4_Pb");
 
-	
+
 	worldMat = nist -> FindOrBuildMaterial("G4_AIR");
 
 	worldMat = vacuum;//TEST_CODE_MUST_BE_REMOVED
@@ -114,9 +119,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 	flMat = vacuum; //TEST_CODE_MUST_BE_REMOVED
 
 
-
 	// материал детектора 75% Ar и 25% CO2
-	
+
 	elC = nist->FindOrBuildElement("C");
 	elO = nist->FindOrBuildElement("O");
 	CO2 = new G4Material("CO2", 1.977 * kg/m3, 2);
@@ -186,25 +190,25 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
 	logicVacuum = new G4LogicalVolume(solidVacuum, vacuum, "logicVacuum");
 
-/*
+
 	//цвета:
 
-	G4VisAttributes* worldColour = new G4VisAttributes();
-	worldColour -> SetVisibility(false);
-	logicWorld -> SetVisAttributes(worldColour);
+	worldCol = new G4VisAttributes();
+	worldCol -> SetVisibility(false);
+	logicWorld -> SetVisAttributes(worldCol);
 	
-	G4VisAttributes* detColour = new G4VisAttributes(G4Colour(0.5, 0.2, 1.0));
-	detColour -> SetVisibility(true);
-	logicDet -> SetVisAttributes(detColour);
+	detCol = new G4VisAttributes(G4Colour(0.5, 0.2, 1.0));
+	detCol -> SetVisibility(true);
+	logicDet -> SetVisAttributes(detCol);
 
-	G4VisAttributes* flangeColour = new G4VisAttributes(G4Colour(1., 1., 1.));
-	flangeColour -> SetVisibility(true);
-	logicFlange -> SetVisAttributes(flangeColour);
+	flCol = new G4VisAttributes(G4Colour(1., 1., 1.));
+	flCol -> SetVisibility(true);
+	logicFlange -> SetVisAttributes(flCol);
 
-	G4VisAttributes* vacuumColour = new G4VisAttributes(G4Colour(0.5, 0.2, 1.0));
-	vacuumColour -> SetVisibility(false);
-	logicVacuum -> SetVisAttributes(vacuumColour);
-*/
+	vacCol = new G4VisAttributes(G4Colour(0.5, 0.2, 1.0));
+	vacCol -> SetVisibility(false);
+	logicVacuum -> SetVisAttributes(vacCol);
+
 	//физические:
 
 	physWorld = new G4PVPlacement(0, G4ThreeVector(0,0,0), logicWorld, "physWorld", 0, false, 0, true);
@@ -222,15 +226,11 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
 	//ЗЕРКАЛО
 
-	G4double mirrorLayerZ = mr_dist;
-/*
-	std::vector<G4Colour> mirrCol = 
-	{
-		G4Colour(1., 0., 0),
-		G4Colour(1, 1., 1),
-		G4Colour(0, 0., 1),
-		G4Colour(1, 1., 1),
-	}; */
+	G4double mirrorLayerZ = mr_dist; 
+	colors[0] = G4Colour(1., 0., 0);
+	colors[1] = G4Colour(1, 1., 1);
+	colors[2] = G4Colour(0, 0., 1);
+	colors[3] = G4Colour(1, 1., 1),
 	mirror = new G4AssemblyVolume();	
 	
 	G4double totalThick = 0;
@@ -245,9 +245,9 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 		solidMirr[i] = new G4Tubs("solidMirr" + std::to_string(i), 0.0, 0.5 * mirrorDiam, 0.5 * mirrorThick[i], 0.0*deg, 360*deg);
 		logicMirr[i] = new G4LogicalVolume(solidMirr[i], mirrMat[i], "logicMirr" + std::to_string(i));
 
-//		G4VisAttributes* mirrColour = new G4VisAttributes(mirrCol[i]);
-//		mirrColour -> SetVisibility(true);
-//		logicMirror -> SetVisAttributes(mirrColour);
+		mirrCol[i] = new G4VisAttributes(colors[i]);
+		mirrCol[i] -> SetVisibility(true);
+		logicMirr[i] -> SetVisAttributes(mirrCol[i]);
 
 		G4ThreeVector pos(0,0,zPos + 0.5*mirrorThick[i]);	
 		mirror -> AddPlacedVolume(logicMirr[i], pos, nullptr);

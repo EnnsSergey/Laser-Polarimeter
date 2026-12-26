@@ -20,6 +20,7 @@ class DetectorConstruction : public G4VUserDetectorConstruction
 		DetectorConstruction();
 		~DetectorConstruction();
 
+		G4double distance;
 		virtual G4VPhysicalVolume* Construct();
 	private:
 
@@ -65,6 +66,12 @@ class DetectorConstruction : public G4VUserDetectorConstruction
 		virtual void ConstructSDandField();
 
 		G4GenericMessenger* genMess;
+
+		// цвета
+		
+		G4VisAttributes *worldCol, *detCol, *flCol, *vacCol;
+		G4VisAttributes *mirrCol[4];
+		G4Colour colors[4];
 
 };
 

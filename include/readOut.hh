@@ -23,7 +23,7 @@ class ReadOut
 		int x_pads, y_pads;
 		double pad_x, pad_y;
 
-		double D,K;
+		double D,K,gap;
 
 		std::array<std::array<double, XSIZE>, YSIZE> charge;
 		

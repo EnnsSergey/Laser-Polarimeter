@@ -23,8 +23,14 @@ class EventAction : public G4UserEventAction
 		
 		G4double eta_x, eta_y;
 			
-		ReadOut readOut;  
+		G4double ph_pos_x, ph_pos_y;
 
+		ReadOut readOut;  
+		
+		RunAction* GetRunAction()
+		{
+			return fRunAction;
+		}
 	private:
 		RunAction* fRunAction;
 };

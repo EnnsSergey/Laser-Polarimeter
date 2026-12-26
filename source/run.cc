@@ -12,20 +12,30 @@ RunAction::RunAction(int thr_num) : thr_num(thr_num)
 		row.fill(0);
 */
 	auto analysisManager = G4AnalysisManager::Instance();
-	analysisManager -> CreateH2("hist_l", "left_histogram",
+	/*analysisManager -> CreateH2("hist_l", "left_histogram",
                              ReadOut::XSIZE, 0, ReadOut::XSIZE,
  	                     ReadOut::YSIZE, 0, ReadOut::YSIZE);
 
 	analysisManager -> CreateH2("hist_r", "right_histogram",
                              ReadOut::XSIZE, 0, ReadOut::XSIZE,
  	                     ReadOut::YSIZE, 0, ReadOut::YSIZE);
+*/
 
+
+	analysisManager -> CreateH2("hist", "sum_histogram",
+                             ReadOut::XSIZE, 0, ReadOut::XSIZE,
+ 	                     ReadOut::YSIZE, 0, ReadOut::YSIZE);
+	
 	analysisManager -> CreateNtuple("lsrp", "Events");
 	analysisManager -> CreateNtupleDColumn("photon_energy");
 	analysisManager -> CreateNtupleDColumn("eta_x");
 	analysisManager -> CreateNtupleDColumn("eta_y");
-	analysisManager -> CreateNtupleIColumn("hit_pos_x", hit_pos_x);
-	analysisManager -> CreateNtupleIColumn("hit_pos_y", hit_pos_y);
+
+	analysisManager -> CreateNtupleDColumn("ph_pos_x");
+	analysisManager -> CreateNtupleDColumn("ph_pos_y");
+
+	analysisManager -> CreateNtupleDColumn("hit_pos_x", hit_pos_x);
+	analysisManager -> CreateNtupleDColumn("hit_pos_y", hit_pos_y);
 
 	analysisManager -> CreateNtupleDColumn("hit_charge", hit_charge);
 

@@ -27,8 +27,8 @@ class RunAction : public G4UserRunAction
 
 		int thr_num;
 
-		std::vector<G4int> hit_pos_x;
-		std::vector<G4int> hit_pos_y;
+		std::vector<G4double> hit_pos_x;
+		std::vector<G4double> hit_pos_y;
 		std::vector<G4double> hit_charge;
 		
 		void ClearHits()

@@ -33,14 +33,33 @@ G4bool SensitiveDetector::ProcessHits(G4Step *step, G4TouchableHistory* ROhist)
 	auto eventAction = static_cast<EventAction*>(eventManager->GetUserEventAction());
 
 	if(eventAction) {
+
+		// определяем какие частицы попали в детектор
+		auto particleName = track->GetParticleDefinition()->GetParticleName();
+		auto momentum = track -> GetMomentum();
+		auto ang = sqrt(momentum[0]*momentum[0] + momentum[1]*momentum[1])/momentum[2];
+		auto energy = track -> GetTotalEnergy();
+		
+
+		auto fRunAction = eventAction -> GetRunAction();	
+		
+
+		//G4cout << "частица: " << particleName<<" энергия: "<< energy << G4endl;
 		// Рассчитываем заряд (энергия/энергия ионизации)
 		G4double energyDeposit = step->GetTotalEnergyDeposit();
 		G4double ionizationEnergy = 30*eV;  // средняя энергия образования электрон-ионной пары в смеси аргон + диоксид углерода
 		double charge = energyDeposit / ionizationEnergy;
-
+	
 		// Добавляем заряд в ReadOut
-		if(charge>0){
-		eventAction->readOut.AddCharge(particlePos.x(), particlePos.y(), pad_dist, charge); }
+
+		if(charge>0)
+		{
+		eventAction->readOut.AddCharge(particlePos.x(), particlePos.y(), pad_dist, charge);
+		
+		fRunAction -> hit_pos_x.push_back(particlePos.x());		
+		fRunAction -> hit_pos_y.push_back(particlePos.y());
+		fRunAction -> hit_charge.push_back(charge);		
+		}
 	}
 	return true;
 }
